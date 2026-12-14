@@ -20,6 +20,7 @@ import ndk.utils_android16.constants.IntentExtendedDataItemNames;
 import ndk.utils_android16.models.sortable_tableView.pass_book.PassBookEntryV2;
 import ndk.utils_android16.network_task.LoadPassBookTask;
 import ndk.utils_android16.widgets.pass_book.PassBookTableView;
+import ndk.utils_android16.widgets.pass_book.RowDetailProvider;
 import ndk.utils_android16.widgets.pass_book.PassBookTableViewV2;
 
 import static ndk.utils_android1.ProgressBarUtils1.showProgress;
@@ -89,7 +90,13 @@ public abstract class PassBookActivityBase extends WriteExternalStoragePermissio
             );
         }
 
+        loadPassBookTask.setRowDetailProvider(configureRowDetailProvider());
         loadPassBookTask.execute();
+    }
+
+    protected RowDetailProvider configureRowDetailProvider() {
+
+        return null;
     }
 
     protected abstract String configureApiMethodParameterNameForUserId();
